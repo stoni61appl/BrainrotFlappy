@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class Weightitem : MonoBehaviour
 {
+
+    public EnemySoundController enemySoundController;
+
     [SerializeField] private float weight = 1f;
     [SerializeField] private int points = 30;
 
@@ -21,6 +24,8 @@ public class Weightitem : MonoBehaviour
             Score.instance.AddPoints(points);
 
             Destroy(gameObject);
+
+            enemySoundController.playEnemy();
         }
     }
 }

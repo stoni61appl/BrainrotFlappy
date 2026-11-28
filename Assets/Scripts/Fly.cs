@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 
 public class Fly : MonoBehaviour
 {
+    public PlayerSoundController playerSoundController;
 
     [SerializeField] private float _velocity = 1.5f;
     [SerializeField] private float _rotationSpeed = 10f;
@@ -32,9 +33,13 @@ public class Fly : MonoBehaviour
 
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame || Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
         {
+            
+
             float multiplicador = Mathf.Max(_minPulse,1f - (actualWeight * _minusWeight));
 
             _rb.linearVelocity = Vector2.up * (_velocity * multiplicador);
+
+            playerSoundController.playSaltar();
         }
     }
 
@@ -46,6 +51,8 @@ public class Fly : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         GameManager.instance.GameOver();
+
+        playerSoundController.playMuerte();
     }
 
     public void AddWeight(float cant)
@@ -53,5 +60,9 @@ public class Fly : MonoBehaviour
         actualWeight += cant;
 
         Debug.Log("Peso actual:" + actualWeight);
+
+        
+
+
     }
 }
